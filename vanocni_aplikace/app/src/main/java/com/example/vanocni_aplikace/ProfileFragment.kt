@@ -1,7 +1,6 @@
 package com.example.vanocni_aplikace
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -15,17 +14,24 @@ import com.example.vanocni_aplikace.data.PlayerEntity
 import com.example.vanocni_aplikace.data.ProfileRepository
 import kotlinx.coroutines.launch
 
-// Formulář pro založení nového hráče.
-// (Úpravu existujícího hráče přidáme, až bude seznam hráčů.)
+// Formulář má DVA režimy:
+//  - nový hráč (bez argumentu)
+//  - úprava (seznam předá id hráče v argumentu "playerId")
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
+
+    companion object {
+        // Název argumentu, kterým seznam hráčů předává id upravovaného hráče
+        const val ARG_PLAYER_ID = "playerId"
+        private const val NO_ID = -1L
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Dvě úložiště: Room (hráči) a DataStore (kdo je aktivní)
         val playerDao = AppDatabase.getInstance(requireContext()).playerDao()
         val repository = ProfileRepository(requireContext().applicationContext)
 
+        val titleText = view.findViewById<TextView>(R.id.profileTitle)
         val nameInput = view.findViewById<EditText>(R.id.nameInput)
         val saveButton = view.findViewById<Button>(R.id.saveButton)
         val backButton = view.findViewById<Button>(R.id.backButton)
@@ -34,24 +40,27 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             R.id.avatar4, R.id.avatar5, R.id.avatar6
         ).map { view.findViewById<TextView>(it) }
 
-        // Výchozí avatar = první v řadě (emoji čteme přímo z layoutu)
+        // Je předané id? Pak jde o úpravu. getLong vrátí NO_ID, když argument chybí.
+        val editId = arguments?.getLong(ARG_PLAYER_ID, NO_ID) ?: NO_ID
+        val isEdit = editId != NO_ID
+
+        // Upravovaný hráč (načte se z databáze), u nového hráče zůstane null
+        var editedPlayer: PlayerEntity? = null
+
         var selectedAvatar = avatarViews.first().text.toString()
 
-        // Obarví rámeček jen u vybraného avataru
         fun highlightSelectedAvatar() {
             avatarViews.forEach { avatarView ->
                 if (avatarView.text.toString() == selectedAvatar) {
                     avatarView.setBackgroundResource(R.drawable.bg_avatar_selected)
                 } else {
-                    avatarView.background = null
+                    // Nevybraný avatar dostane jemné světlé pozadí, ať je vidět jako dlaždice
+                    avatarView.setBackgroundResource(R.drawable.bg_player_item)
                 }
             }
         }
-
-        // Při otevření formuláře zvýrazníme výchozí avatar
         highlightSelectedAvatar()
 
-        // Klepnutí na avatar: zapamatuj si ho a překresli zvýraznění
         avatarViews.forEach { avatarView ->
             avatarView.setOnClickListener {
                 selectedAvatar = avatarView.text.toString()
@@ -59,7 +68,20 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             }
         }
 
-        // ULOŽENÍ: nový hráč do Roomu + nastavit ho jako aktivního
+        // REŽIM ÚPRAVY: změň nadpis a předvyplň formulář daty hráče
+        if (isEdit) {
+            titleText.setText(R.string.profile_edit_title)
+            viewLifecycleOwner.lifecycleScope.launch {
+                val player = playerDao.getById(editId)
+                if (player != null) {
+                    editedPlayer = player
+                    nameInput.setText(player.name)
+                    selectedAvatar = player.avatar
+                    highlightSelectedAvatar()
+                }
+            }
+        }
+
         saveButton.setOnClickListener {
             val name = nameInput.text.toString().trim()
 
@@ -67,14 +89,20 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 nameInput.error = getString(R.string.profile_name_error)
                 return@setOnClickListener
             }
+            // Úprava, ale hráč se ještě nenačetl: ať se omylem nevytvoří nový
+            if (isEdit && editedPlayer == null) return@setOnClickListener
 
             viewLifecycleOwner.lifecycleScope.launch {
-                // insert vrací id nově vloženého hráče (přidělila ho databáze)
-                val newId = playerDao.insert(PlayerEntity(name = name, avatar = selectedAvatar))
-                // Nového hráče rovnou nastavíme jako aktivního
-                repository.setActivePlayer(newId)
-
-                Log.d("ProfileFragment", "Nový hráč: id=$newId, name=$name, avatar=$selectedAvatar")
+                val existing = editedPlayer
+                if (existing != null) {
+                    // UPDATE: copy() vytvoří kopii se změněným jménem a avatarem
+                    // (id zůstane stejné, takže se přepíše správný řádek).
+                    playerDao.update(existing.copy(name = name, avatar = selectedAvatar))
+                } else {
+                    // CREATE: nový hráč, rovnou aktivní
+                    val newId = playerDao.insert(PlayerEntity(name = name, avatar = selectedAvatar))
+                    repository.setActivePlayer(newId)
+                }
                 Toast.makeText(requireContext(), R.string.profile_saved, Toast.LENGTH_SHORT).show()
                 findNavController().popBackStack()
             }

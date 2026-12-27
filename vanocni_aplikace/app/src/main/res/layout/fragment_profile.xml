@@ -17,6 +17,7 @@
         android:padding="24dp">
 
         <TextView
+            android:id="@+id/profileTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
@@ -75,7 +76,7 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="🎅"
-                android:textSize="28sp" />
+                android:textSize="45sp" />
 
             <TextView
                 android:id="@+id/avatar2"
@@ -83,7 +84,7 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="🤶"
-                android:textSize="28sp" />
+                android:textSize="45sp" />
 
             <TextView
                 android:id="@+id/avatar3"
@@ -91,7 +92,7 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="🧝"
-                android:textSize="28sp" />
+                android:textSize="45sp" />
 
             <TextView
                 android:id="@+id/avatar4"
@@ -99,7 +100,7 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="⛄"
-                android:textSize="28sp" />
+                android:textSize="45sp" />
 
             <TextView
                 android:id="@+id/avatar5"
@@ -107,7 +108,7 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="🦌"
-                android:textSize="28sp" />
+                android:textSize="45sp" />
 
             <TextView
                 android:id="@+id/avatar6"
@@ -115,7 +116,7 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="👼"
-                android:textSize="28sp" />
+                android:textSize="45sp" />
         </LinearLayout>
 
         <!-- HLAVNÍ akce na této obrazovce: Uložit (zlaté tlačítko) -->

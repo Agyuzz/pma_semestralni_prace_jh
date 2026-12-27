@@ -20,8 +20,20 @@
     <string name="profile_save">Uložit</string>
     <string name="profile_name_error">Zadej své jméno</string>
     <string name="profile_saved">Profil uložen ✔</string>
-
     <string name="players_title">👥 Kdo hraje?</string>
     <string name="players_empty">Zatím tu není žádný hráč.\nPřidej prvního!</string>
     <string name="players_new">Nový hráč</string>
+    <string name="profile_edit_title">✏️ Upravit hráče</string>
+    <string name="players_edit">Upravit hráče</string>
+    <string name="players_delete">Smazat hráče</string>
+    <string name="players_delete_title">Smazat hráče?</string>
+    <!-- %1$s se za běhu nahradí jménem hráče -->
+    <string name="players_delete_message">Hráč „%1$s“ a všechny jeho výsledky budou smazány.</string>
+    <string name="delete">Smazat</string>
+    <string name="cancel">Zrušit</string>
+
+    <!-- %1$s = avatar, %2$s = jméno hráče -->
+    <string name="menu_playing_as">%1$s %2$s</string>
+    <string name="menu_no_player">👤 Vybrat hráče</string>
+    <string name="menu_need_player">Nejdřív vyber nebo vytvoř hráče</string>
 </resources>

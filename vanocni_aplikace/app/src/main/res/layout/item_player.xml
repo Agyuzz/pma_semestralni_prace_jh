@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Jeden řádek seznamu: [avatar]  Jméno  [✔ pokud je aktivní] -->
+<!-- Řádek: [avatar]  Jméno  [✔ aktivní]  [✏️]  [🗑] -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -9,7 +9,7 @@
     android:minHeight="64dp"
     android:orientation="horizontal"
     android:paddingStart="16dp"
-    android:paddingEnd="16dp">
+    android:paddingEnd="8dp">
 
     <TextView
         android:id="@+id/itemAvatar"
@@ -17,7 +17,6 @@
         android:layout_height="wrap_content"
         android:textSize="28sp" />
 
-    <!-- width=0dp + weight=1: jméno zabere všechno volné místo mezi avatarem a značkou -->
     <TextView
         android:id="@+id/itemName"
         android:layout_width="0dp"
@@ -27,14 +26,37 @@
         android:textColor="@color/text_on_dark"
         android:textSize="18sp" />
 
-    <!-- Značka aktivního hráče (viditelnost řídí adapter) -->
     <TextView
         android:id="@+id/itemActive"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
         android:text="✔"
         android:textColor="@color/xmas_gold"
         android:textSize="20sp"
         android:textStyle="bold" />
+
+    <!-- Ikonky 48x48 dp = doporučená minimální dotyková plocha.
+         selectableItemBackgroundBorderless = při dotyku se objeví kruhová vlnka.
+         contentDescription = popisek pro čtečky obrazovky. -->
+    <TextView
+        android:id="@+id/itemEdit"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/players_edit"
+        android:gravity="center"
+        android:text="✏️"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/itemDelete"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/players_delete"
+        android:gravity="center"
+        android:text="🗑"
+        android:textSize="20sp" />
 
 </LinearLayout>
