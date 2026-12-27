@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="xmas_green_top">#0F4D36</color>
+    <color name="xmas_green_bottom">#072A1E</color>
+    <color name="xmas_gold">#FFC83D</color>
+    <color name="xmas_red">#B3202A</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_on_gold">#3B2A00</color>
 </resources>

@@ -15,11 +15,33 @@
         <action
             android:id="@+id/action_menu_to_game"
             app:destination="@+id/gameFragment" />
+
+        <action
+            android:id="@+id/action_menu_to_leaderboard"
+            app:destination="@+id/leaderboardsFragment"/>
+
+        <!-- Z menu do profilu -->
+        <action
+            android:id="@+id/action_menu_to_profile"
+            app:destination="@+id/profileFragment"/>
+
     </fragment>
 
+    <!-- Hra -->
     <fragment
         android:id="@+id/gameFragment"
         android:name="com.example.vanocni_aplikace.GameFragment"
         android:label="Hra" />
+    <!-- Žebříček -->
+    <fragment
+        android:id="@+id/leaderboardsFragment"
+        android:name="com.example.vanocni_aplikace.LeaderboardFragment"
+        android:label="Žebříček" />
+    <!-- Profil -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.vanocni_aplikace.ProfileFragment"
+        android:label="Profil" />
+
 
 </navigation>
