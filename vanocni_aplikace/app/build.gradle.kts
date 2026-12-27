@@ -40,4 +40,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    // Navigation Compose: knihovna pro přepínání mezi obrazovkami v aplikaci
+    implementation("androidx.navigation:navigation-compose:2.8.4")
 }
