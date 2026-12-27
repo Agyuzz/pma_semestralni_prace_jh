@@ -76,47 +76,52 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:text="🎅"
-                android:textSize="45sp" />
+                android:textSize="40sp" />
 
             <TextView
                 android:id="@+id/avatar2"
                 android:layout_width="48dp"
                 android:layout_height="56dp"
+                android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:text="🤶"
-                android:textSize="45sp" />
+                android:textSize="40sp" />
 
             <TextView
                 android:id="@+id/avatar3"
                 android:layout_width="48dp"
                 android:layout_height="56dp"
+                android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:text="🧝"
-                android:textSize="45sp" />
+                android:textSize="40sp" />
 
             <TextView
                 android:id="@+id/avatar4"
                 android:layout_width="48dp"
                 android:layout_height="56dp"
+                android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:text="⛄"
-                android:textSize="45sp" />
+                android:textSize="40sp" />
 
             <TextView
                 android:id="@+id/avatar5"
                 android:layout_width="48dp"
                 android:layout_height="56dp"
+                android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:text="🦌"
-                android:textSize="45sp" />
+                android:textSize="40sp" />
 
             <TextView
                 android:id="@+id/avatar6"
                 android:layout_width="48dp"
                 android:layout_height="56dp"
+                android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:text="👼"
-                android:textSize="45sp" />
+                android:textSize="40sp" />
         </LinearLayout>
 
         <!-- HLAVNÍ akce na této obrazovce: Uložit (zlaté tlačítko) -->
