@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FragmentContainerView = "okno", do kterého se vkládají fragmenty.
-     android:name říká, který fragment se tam zobrazí (celý název včetně balíčku).
-     Id "main" nech, odkazuje se na něj šablona v MainActivity. -->
+<!-- NavHostFragment = speciální fragment, který zobrazuje obrazovky podle navigačního grafu.
+     app:navGraph        = který graf (mapu) má použít
+     app:defaultNavHost  = převezme tlačítko Zpět, aby se vracelo mezi obrazovkami
+     Id "main" nech beze změny, odkazuje se na něj šablona v MainActivity. -->
 <androidx.fragment.app.FragmentContainerView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
-    android:name="com.example.vanocni_aplikace.MenuFragment"
+    android:name="androidx.navigation.fragment.NavHostFragment"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent"
+    app:defaultNavHost="true"
+    app:navGraph="@navigation/nav_graph" />

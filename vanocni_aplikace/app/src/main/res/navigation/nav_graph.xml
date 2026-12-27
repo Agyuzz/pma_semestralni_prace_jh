@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/menuFragment">
+
+    <!-- android:id    = její jméno v navigaci (budeme na něj odkazovat)
+         android:name  = celý název třídy fragmentu (balíček + název) -->
+
+    <fragment
+        android:id="@+id/menuFragment"
+        android:name="com.example.vanocni_aplikace.MenuFragment"
+        android:label="Menu" >
+
+        <action
+            android:id="@+id/action_menu_to_game"
+            app:destination="@+id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.example.vanocni_aplikace.GameFragment"
+        android:label="Hra" />
+
+</navigation>

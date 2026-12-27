@@ -14,4 +14,12 @@
         android:textSize="36sp"
         android:textStyle="bold" />
 
+    <!-- Tlačítko Hrát. layout_marginTop = odsazení shora, aby nebylo nalepené na nadpis. -->
+    <Button
+        android:id="@+id/playButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Hrát" />
+
 </LinearLayout>

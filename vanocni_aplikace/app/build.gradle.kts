@@ -40,6 +40,10 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-    // Navigation Compose: knihovna pro přepínání mezi obrazovkami v aplikaci
-    implementation("androidx.navigation:navigation-compose:2.8.4")
+
+    // Navigation Component: knihovna pro přepínání mezi fragmenty
+    // "fragment" část umí fragmenty zobrazovat v NavHostFragment
+    implementation("androidx.navigation:navigation-fragment-ktx:2.8.4")
+    // "ui" část propojuje navigaci s prvky rozhraní (např. tlačítko Zpět)
+    implementation("androidx.navigation:navigation-ui-ktx:2.8.4")
 }
