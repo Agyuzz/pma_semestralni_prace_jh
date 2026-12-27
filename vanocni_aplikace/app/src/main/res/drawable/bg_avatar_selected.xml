@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rámeček kolem vybraného avataru: průsvitná bílá výplň, zlatý obrys, zaoblené rohy -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#33FFFFFF" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/xmas_gold" />
+    <corners android:radius="12dp" />
+</shape>

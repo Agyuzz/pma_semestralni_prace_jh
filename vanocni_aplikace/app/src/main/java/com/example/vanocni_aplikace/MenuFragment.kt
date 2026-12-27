@@ -20,9 +20,9 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
             findNavController().navigate(R.id.action_menu_to_leaderboard)
         }
 
-        // NOVÉ, Profil: menu -> profil
+        // Hráči: menu -> seznam hráčů
         view.findViewById<Button>(R.id.profileButton).setOnClickListener {
-            findNavController().navigate(R.id.action_menu_to_profile)
+            findNavController().navigate(R.id.action_menu_to_players)
         }
     }
 }

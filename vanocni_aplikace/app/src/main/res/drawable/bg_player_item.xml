@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pozadí běžného řádku: jemně průsvitná bílá se zaoblenými rohy.
+     Vybraný (aktivní) řádek použije bg_avatar_selected se zlatým rámečkem. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#1AFFFFFF" />
+    <corners android:radius="12dp" />
+</shape>

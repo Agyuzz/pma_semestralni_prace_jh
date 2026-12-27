@@ -22,9 +22,8 @@
 
         <!-- Z menu do profilu -->
         <action
-            android:id="@+id/action_menu_to_profile"
-            app:destination="@+id/profileFragment"/>
-
+            android:id="@+id/action_menu_to_players"
+            app:destination="@id/playersFragment" />
     </fragment>
 
     <!-- Hra -->
@@ -37,7 +36,16 @@
         android:id="@+id/leaderboardsFragment"
         android:name="com.example.vanocni_aplikace.LeaderboardFragment"
         android:label="Žebříček" />
-    <!-- Profil -->
+    <!-- Hráči -->
+    <fragment
+        android:id="@+id/playersFragment"
+        android:name="com.example.vanocni_aplikace.PlayersFragment"
+        android:label="Hráči">
+        <action
+            android:id="@+id/action_players_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.vanocni_aplikace.ProfileFragment"

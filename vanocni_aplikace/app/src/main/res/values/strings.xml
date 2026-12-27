@@ -7,7 +7,7 @@
     <string name="menu_subtitle">Chytej dárky, vyhýbej se uhlí!</string>
     <string name="menu_play">Hrát</string>
     <string name="menu_leaderboard">Žebříček</string>
-    <string name="menu_profile">Profil</string>
+    <string name="menu_profile">Hráči</string>
     <!-- Texty obrazovky Žebříček -->
     <string name="leaderboard_title">🏆 Žebříček</string>
     <string name="leaderboard_empty">Zatím tu nejsou žádné výsledky.\nZahraj si první hru!</string>
@@ -18,4 +18,10 @@
     <string name="profile_name_hint">Např. Jakub</string>
     <string name="profile_avatar_label">Vyber si avatar</string>
     <string name="profile_save">Uložit</string>
+    <string name="profile_name_error">Zadej své jméno</string>
+    <string name="profile_saved">Profil uložen ✔</string>
+
+    <string name="players_title">👥 Kdo hraje?</string>
+    <string name="players_empty">Zatím tu není žádný hráč.\nPřidej prvního!</string>
+    <string name="players_new">Nový hráč</string>
 </resources>
