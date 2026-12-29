@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">vanocni_aplikace</string>
+    <string name="app_name">Chyť dárky</string>
     <!-- TODO: Remove or change this placeholder text -->
     <!-- Texty obrazovky Menu -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
@@ -39,4 +39,17 @@
 
     <!-- hra -->
     <string name="game_exit">Zpět do menu</string>
+    <!-- %1$d = skóre (celé číslo) -->
+    <string name="game_over_toast">Konec hry! Skóre: %1$d</string>
+    <string name="game_over_title">Konec hry</string>
+    <string name="game_over_new_record">🏆 Nový rekord!</string>
+    <!-- %1$d = číslo (rekord hráče) -->
+    <string name="game_over_best">Tvůj rekord: %1$d</string>
+    <string name="game_over_again">Hrát znovu</string>
+    <string name="game_over_menu">Menu</string>
+
+    <string name="leaderboard_delete">Smazat výsledek</string>
+    <string name="leaderboard_delete_title">Smazat výsledek?</string>
+    <!-- %1$s = jméno hráče, %2$d = skóre -->
+    <string name="leaderboard_delete_message">Výsledek hráče „%1$s“ (%2$d b.) bude smazán.</string>
 </resources>

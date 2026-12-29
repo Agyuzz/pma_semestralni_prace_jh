@@ -17,6 +17,8 @@ abstract class AppDatabase : RoomDatabase() {
 
     // "Brána" k dotazům na hráče. Implementaci vygeneruje Room.
     abstract fun playerDao(): PlayerDao
+    // "Brána" k dotazům na výsledky
+    abstract fun scoreDao(): ScoreDao
 
     companion object {
         // @Volatile = změna instance je hned vidět ve všech vláknech.

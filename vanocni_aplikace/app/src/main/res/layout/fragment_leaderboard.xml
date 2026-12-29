@@ -5,42 +5,49 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_menu"
     android:orientation="vertical"
-    android:gravity="center"
     android:padding="24dp">
 
-    <!-- Nadpis obrazovky -->
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
         android:text="@string/leaderboard_title"
         android:textColor="@color/text_on_dark"
         android:textSize="32sp"
         android:textStyle="bold" />
 
-    <!-- Dočasný text, později ho nahradí seznam výsledků.
-         gravity="center" zarovná text na střed i při více řádcích. -->
+    <!-- Zobrazí se jen když ještě nejsou žádné výsledky -->
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/emptyText"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:alpha="0.85"
         android:gravity="center"
         android:text="@string/leaderboard_empty"
         android:textColor="@color/text_on_dark"
-        android:alpha="0.85"
-        android:textSize="16sp" />
+        android:textSize="16sp"
+        android:visibility="gone" />
 
-    <!-- Tlačítko Zpět ve stejném stylu jako vedlejší tlačítka v menu -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/leaderboardList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
     <Button
         android:id="@+id/backButton"
         android:layout_width="280dp"
         android:layout_height="56dp"
-        android:layout_marginTop="48dp"
-        android:text="@string/back"
-        android:textSize="16sp"
-        android:textColor="@color/text_on_dark"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
         android:backgroundTint="@android:color/transparent"
+        android:text="@string/back"
+        android:textColor="@color/text_on_dark"
+        android:textSize="16sp"
+        app:cornerRadius="28dp"
         app:strokeColor="@color/text_on_dark"
-        app:strokeWidth="2dp"
-        app:cornerRadius="28dp" />
+        app:strokeWidth="2dp" />
 
 </LinearLayout>

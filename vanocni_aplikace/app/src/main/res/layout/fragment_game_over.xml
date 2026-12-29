@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_menu"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/game_over_title"
+        android:textColor="@color/text_on_dark"
+        android:textSize="36sp"
+        android:textStyle="bold" />
+
+    <!-- Hlavní číslo obrazovky: skóre, velké a zlaté -->
+    <TextView
+        android:id="@+id/scoreText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/xmas_gold"
+        android:textSize="96sp"
+        android:textStyle="bold" />
+
+    <!-- Zobrazí se jen při novém rekordu (viditelnost řídí Kotlin kód) -->
+    <TextView
+        android:id="@+id/recordText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/game_over_new_record"
+        android:textColor="@color/xmas_gold"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/bestText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:alpha="0.85"
+        android:textColor="@color/text_on_dark"
+        android:textSize="18sp" />
+
+    <!-- Hlavní akce: hrát znovu -->
+    <Button
+        android:id="@+id/playAgainButton"
+        android:layout_width="280dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="48dp"
+        android:backgroundTint="@color/xmas_gold"
+        android:text="@string/game_over_again"
+        android:textColor="@color/text_on_gold"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:cornerRadius="32dp" />
+
+    <Button
+        android:id="@+id/menuButton"
+        android:layout_width="280dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@android:color/transparent"
+        android:text="@string/game_over_menu"
+        android:textColor="@color/text_on_dark"
+        android:textSize="16sp"
+        app:cornerRadius="28dp"
+        app:strokeColor="@color/text_on_dark"
+        app:strokeWidth="2dp" />
+
+</LinearLayout>

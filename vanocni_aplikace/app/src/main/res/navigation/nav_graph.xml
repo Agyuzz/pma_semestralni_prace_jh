@@ -4,43 +4,62 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/menuFragment">
 
-    <!-- android:id    = její jméno v navigaci (budeme na něj odkazovat)
-         android:name  = celý název třídy fragmentu (balíček + název) -->
-
     <fragment
         android:id="@+id/menuFragment"
         android:name="com.example.vanocni_aplikace.MenuFragment"
-        android:label="Menu" >
+        android:label="Menu">
 
         <action
             android:id="@+id/action_menu_to_game"
-            app:destination="@+id/gameFragment" />
+            app:destination="@id/gameFragment" />
 
         <action
             android:id="@+id/action_menu_to_leaderboard"
-            app:destination="@+id/leaderboardsFragment"/>
+            app:destination="@id/leaderboardFragment" />
 
-        <!-- Z menu do profilu -->
         <action
             android:id="@+id/action_menu_to_players"
             app:destination="@id/playersFragment" />
     </fragment>
 
-    <!-- Hra -->
     <fragment
         android:id="@+id/gameFragment"
         android:name="com.example.vanocni_aplikace.GameFragment"
-        android:label="Hra" />
-    <!-- Žebříček -->
+        android:label="Hra">
+
+        <!-- popUpTo + popUpToInclusive: při přechodu na Konec hry se Hra "vyhodí"
+             ze zásobníku obrazovek. Tlačítko Zpět pak nevrátí do skončené hry. -->
+        <action
+            android:id="@+id/action_game_to_game_over"
+            app:destination="@id/gameOverFragment"
+            app:popUpTo="@id/gameFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- NOVÉ: obrazovka Konec hry -->
     <fragment
-        android:id="@+id/leaderboardsFragment"
+        android:id="@+id/gameOverFragment"
+        android:name="com.example.vanocni_aplikace.GameOverFragment"
+        android:label="Konec hry">
+
+        <!-- Hrát znovu: Konec hry se vyhodí a otevře se nová Hra (menu zůstane pod ní) -->
+        <action
+            android:id="@+id/action_game_over_to_game"
+            app:destination="@id/gameFragment"
+            app:popUpTo="@id/gameOverFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/leaderboardFragment"
         android:name="com.example.vanocni_aplikace.LeaderboardFragment"
         android:label="Žebříček" />
-    <!-- Hráči -->
+
     <fragment
         android:id="@+id/playersFragment"
         android:name="com.example.vanocni_aplikace.PlayersFragment"
         android:label="Hráči">
+
         <action
             android:id="@+id/action_players_to_profile"
             app:destination="@id/profileFragment" />
@@ -50,6 +69,5 @@
         android:id="@+id/profileFragment"
         android:name="com.example.vanocni_aplikace.ProfileFragment"
         android:label="Profil" />
-
 
 </navigation>
