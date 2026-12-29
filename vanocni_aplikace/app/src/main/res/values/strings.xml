@@ -36,4 +36,7 @@
     <string name="menu_playing_as">%1$s %2$s</string>
     <string name="menu_no_player">👤 Vybrat hráče</string>
     <string name="menu_need_player">Nejdřív vyber nebo vytvoř hráče</string>
+
+    <!-- hra -->
+    <string name="game_exit">Zpět do menu</string>
 </resources>

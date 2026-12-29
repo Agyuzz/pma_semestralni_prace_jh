@@ -1,22 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- FrameLayout = vrstvy na sobě: dole hra, nahoře šipka pro odchod z hry.
+     Vlastní view vkládáme jeho PLNÝM jménem (balíček + třída). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center">
+    android:background="@drawable/bg_game">
 
-    <!-- Dočasný text, později ho nahradí samotná hra -->
+    <com.example.vanocni_aplikace.GameView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Šipka zpět v levém horním rohu. 48dp = pohodlná dotyková plocha.
+         contentDescription = popis pro čtečky obrazovky. -->
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hra"
-        android:textSize="28sp" />
+        android:id="@+id/exitButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="12dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/game_exit"
+        android:gravity="center"
+        android:text="←"
+        android:textColor="@color/text_on_dark"
+        android:textSize="28sp"
+        android:textStyle="bold" />
 
-    <!-- Tlačítko Zpět. Id použijeme v Kotlinu, abychom na něj mohli reagovat. -->
-    <Button
-        android:id="@+id/backButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Zpět" />
-
-</LinearLayout>
+</FrameLayout>
