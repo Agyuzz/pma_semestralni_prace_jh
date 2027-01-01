@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Položky spodní navigační lišty, pořadí zde = pořadí v liště -->
+<!-- ID položek se MUSÍ shodovat s ID fragmentů v nav_graph.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- S1 Přehled -->
+    <item
+        android:id="@+id/overviewFragment"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/nav_overview" />
+
+    <!-- S2 Garáž -->
+    <item
+        android:id="@+id/garageFragment"
+        android:icon="@drawable/ic_garage"
+        android:title="@string/nav_garage" />
+
+    <!-- S6 Servis -->
+    <item
+        android:id="@+id/serviceFragment"
+        android:icon="@drawable/ic_car_repair"
+        android:title="@string/nav_service" />
+
+    <!-- S4 Poškození -->
+    <item
+        android:id="@+id/damageFragment"
+        android:icon="@drawable/ic_car_crash"
+        android:title="@string/nav_damage" />
+
+</menu>

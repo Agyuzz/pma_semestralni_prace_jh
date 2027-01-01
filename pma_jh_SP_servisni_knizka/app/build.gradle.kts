@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.pma_jh_sp_servisni_knizka"
-        minSdk = 24
+        minSdk = 26 // Android 8.0, díky tomu půjde používat java.time.LocalDate
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -29,6 +29,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildFeatures{
+        viewBinding = true // ke každému XML layoutu se vygeneruje třída *Binding
+    }
 }
 
 dependencies {
@@ -36,8 +40,13 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    //navigace
+    implementation("androidx.navigation:navigation-fragment-ktx:2.8.5")
+    implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
 }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- startDestination = obrazovka, kterou se aplikace otevře -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/overviewFragment">
+
+    <!-- S1 Přehled -->
+    <fragment
+        android:id="@+id/overviewFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.overview.OverviewFragment"
+        android:label="@string/nav_overview"
+        tools:layout="@layout/fragment_overview" />
+
+    <!-- S2 Garáž -->
+    <fragment
+        android:id="@+id/garageFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.garage.GarageFragment"
+        android:label="@string/nav_garage"
+        tools:layout="@layout/fragment_garage" />
+
+    <!-- S4 Poškození -->
+    <fragment
+        android:id="@+id/damageFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.damage.DamageFragment"
+        android:label="@string/nav_damage"
+        tools:layout="@layout/fragment_damage" />
+
+    <!-- S6 Servis -->
+    <fragment
+        android:id="@+id/serviceFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.service.ServiceFragment"
+        android:label="@string/nav_service"
+        tools:layout="@layout/fragment_service" />
+
+</navigation>
