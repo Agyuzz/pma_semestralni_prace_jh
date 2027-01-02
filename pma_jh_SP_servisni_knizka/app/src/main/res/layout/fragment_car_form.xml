@@ -40,6 +40,11 @@ actv = AutoCompleteTextView (výběr)
             <!-- TextInputLayout = rámeček, popisek a chybová hláška
                  TextInputEditText = samotné políčko, kam se píše -->
 
+            <!-- Fotografie -->
+            <include
+                android:id="@+id/photo"
+                layout="@layout/view_photo_picker" />
+
             <!-- Název auta -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilName"

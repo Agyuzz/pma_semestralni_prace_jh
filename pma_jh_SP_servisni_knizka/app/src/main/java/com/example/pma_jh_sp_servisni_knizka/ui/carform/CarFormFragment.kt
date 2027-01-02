@@ -5,6 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -16,9 +19,11 @@ import com.example.pma_jh_sp_servisni_knizka.R
 import com.example.pma_jh_sp_servisni_knizka.data.entity.Car
 import com.example.pma_jh_sp_servisni_knizka.databinding.FragmentCarFormBinding
 import com.example.pma_jh_sp_servisni_knizka.domain.model.FuelType
+import com.example.pma_jh_sp_servisni_knizka.ui.common.showPhoto
+import com.example.pma_jh_sp_servisni_knizka.util.Formatters
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
-import com.example.pma_jh_sp_servisni_knizka.util.Formatters
 
 /**
  * S3 Formulář auta – založení a úprava auta.
@@ -34,6 +39,12 @@ class CarFormFragment : Fragment() {
     // ViewModel se vytvoří při prvním použití a přežije otočení displeje
     private val viewModel: CarFormViewModel by viewModels { CarFormViewModel.Factory }
 
+    // Systémový výběr fotky. uri je null, když uživatel nic nevybere
+    private val photoPicker =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) viewModel.setPhoto(uri)
+        }
+
     // Vytvoří view z fragment_car_form.xml
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -48,10 +59,13 @@ class CarFormFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupToolbar()
+        setupPhoto()
         setupFuel()
         setupErrorClearing()
         observeViewModel()
     }
+
+    // ---------- Horní lišta ----------
 
     private fun setupToolbar() {
         // Nadpis podle toho, jestli auto zakládáme, nebo upravujeme
@@ -73,6 +87,30 @@ class CarFormFragment : Fragment() {
         }
     }
 
+    // ---------- Fotografie ----------
+
+    private fun setupPhoto() = with(binding.photo) {
+        ivFormPhoto.setOnClickListener { pickPhoto() }
+        btnPickPhoto.setOnClickListener { pickPhoto() }
+        btnRemovePhoto.setOnClickListener { viewModel.removePhoto() }
+    }
+
+    /** Otevře výběr fotek, ImageOnly = bez videí. */
+    private fun pickPhoto() {
+        photoPicker.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
+    }
+
+    /** Ukáže fotku a přizpůsobí tlačítka. */
+    private fun renderPhoto(path: String?) = with(binding.photo) {
+        ivFormPhoto.showPhoto(path, R.drawable.ic_add_photo)
+        btnPickPhoto.setText(if (path == null) R.string.photo_pick else R.string.photo_change)
+        btnRemovePhoto.isVisible = path != null
+    }
+
+    // ---------- Palivo ----------
+
     private fun setupFuel() {
         // Po otočení displeje vrátí dříve vybrané palivo
         viewModel.fuelType?.let { showFuel(it) }
@@ -89,6 +127,8 @@ class CarFormFragment : Fragment() {
         val labels = resources.getStringArray(R.array.fuel_types)
         binding.actvFuel.setText(labels[fuel.ordinal], false)
     }
+
+    // ---------- Propojení s ViewModelem ----------
 
     /** Jakmile uživatel pole upraví, jeho chyba zmizí. */
     private fun setupErrorClearing() = with(binding) {
@@ -107,22 +147,28 @@ class CarFormFragment : Fragment() {
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                // Tři sledování zároveň, každé ve vlastní coroutine
+                // Každé sledování běží ve vlastní coroutine
                 launch { viewModel.errors.collect { showErrors(it) } }
+                launch { viewModel.photoPath.collect { renderPhoto(it) } }
                 launch { viewModel.carToFill.collect { fillForm(it) } }
-                launch {
-                    viewModel.events.collect { event ->
-                        when (event) {
-                            CarFormEvent.SAVED -> close()
-                            CarFormEvent.INVALID -> focusFirstError(viewModel.errors.value)
-                        }
-                    }
-                }
+                launch { viewModel.events.collect { handleEvent(it) } }
             }
         }
     }
 
-    /** Předvyplní pole údaji upravovaného auta. */
+    /** Zareaguje na jednorázovou událost z ViewModelu. */
+    private fun handleEvent(event: CarFormEvent) {
+        when (event) {
+            CarFormEvent.SAVED -> close()
+            CarFormEvent.INVALID -> focusFirstError(viewModel.errors.value)
+            CarFormEvent.PHOTO_ERROR ->
+                Snackbar.make(binding.root, R.string.photo_error, Snackbar.LENGTH_LONG).show()
+        }
+    }
+
+    // ---------- Pole formuláře ----------
+
+    /** Předvyplní pole údaji upravovaného auta. Fotku řeší renderPhoto. */
     private fun fillForm(car: Car) = with(binding) {
         etName.setText(car.name)
         etBrand.setText(car.brand)

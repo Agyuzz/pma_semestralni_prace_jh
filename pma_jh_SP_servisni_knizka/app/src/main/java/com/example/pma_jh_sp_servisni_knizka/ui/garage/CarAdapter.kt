@@ -11,6 +11,8 @@ import com.example.pma_jh_sp_servisni_knizka.data.entity.Car
 import com.example.pma_jh_sp_servisni_knizka.databinding.ItemCarBinding
 import com.example.pma_jh_sp_servisni_knizka.util.Formatters
 import androidx.appcompat.widget.PopupMenu
+import com.example.pma_jh_sp_servisni_knizka.ui.common.showPhoto
+
 /**
  * Plní karty aut daty.
  * @param onCarClick co se má stát po klepnutí na kartu (rozhoduje fragment)
@@ -40,6 +42,7 @@ class CarAdapter(
         fun bind(item: CarListItem) {
             val car = item.car
             val context = binding.root.context
+            binding.ivPhoto.showPhoto(car.photoPath, R.drawable.ic_directions_car)
 
             binding.tvActive.isVisible = item.isActive
             binding.tvName.text = car.name

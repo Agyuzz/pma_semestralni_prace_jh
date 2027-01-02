@@ -33,4 +33,7 @@ interface DamageRecordDao {
     /** Smaže poškození. Soubor s fotkou se maže zvlášť, to přidáme ve fázi 4. */
     @Delete
     suspend fun delete(damage: DamageRecord)
+    /** Cesty ke všem fotkám poškození jednoho auta. */
+    @Query("SELECT photoPath FROM damage_record WHERE carId = :carId AND photoPath IS NOT NULL")
+    suspend fun getPhotoPaths(carId: Long): List<String>
 }

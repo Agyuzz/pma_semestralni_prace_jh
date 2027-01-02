@@ -32,5 +32,5 @@ data class CarFormErrors(
             .any { it != null }
 }
 
-/** Jednorázový výsledek klepnutí na Uložit. */
-enum class CarFormEvent { SAVED, INVALID }
+/** SAVED = uloženo, INVALID = formulář má chyby, PHOTO_ERROR = fotka nešla načíst. */
+enum class CarFormEvent { SAVED, INVALID, PHOTO_ERROR }

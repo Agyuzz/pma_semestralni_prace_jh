@@ -22,12 +22,15 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
+import android.net.Uri
+import com.example.pma_jh_sp_servisni_knizka.data.PhotoStorage
 
 /**
- * Logika formuláře auta: načtení, kontrola polí a uložení.
+ * Logika formuláře auta: načtení, kontrola polí, fotka a uložení.
  */
 class CarFormViewModel(
     private val carRepository: CarRepository,
+    private val photoStorage: PhotoStorage,
     private val savedState: SavedStateHandle // přežije i ukončení aplikace systémem
 ) : ViewModel() {
 
@@ -44,6 +47,13 @@ class CarFormViewModel(
             savedState[KEY_FUEL] = value?.name
         }
 
+    /** Fotka, kterou formulář právě ukazuje, null = bez fotky. */
+    val photoPath: StateFlow<String?> = savedState.getStateFlow(KEY_PHOTO, null)
+
+    // Fotka uložená v databázi. Dokud uživatel neuloží, nesmíme ji smazat
+    private val originalPhoto: String?
+        get() = savedState[KEY_ORIGINAL_PHOTO]
+
     // Chyby, které má formulář právě zobrazovat
     private val _errors = MutableStateFlow(CarFormErrors())
     val errors: StateFlow<CarFormErrors> = _errors.asStateFlow()
@@ -56,8 +66,11 @@ class CarFormViewModel(
     private val _carToFill = Channel<Car>(Channel.BUFFERED)
     val carToFill = _carToFill.receiveAsFlow()
 
-    // Brání dvojímu uložení při rychlém dvojkliku
-    private var isSaving = false
+    // Brání dvojímu uložení a uložení během načítání fotky
+    private var isWorking = false
+
+    // true = fotka z formuláře už patří autu v databázi
+    private var isSaved = false
 
     // init se spustí při vytvoření ViewModelu, tedy ne po otočení displeje
     init {
@@ -71,9 +84,38 @@ class CarFormViewModel(
         viewModelScope.launch {
             val car = carRepository.getCar(carId).first() ?: return@launch
             fuelType = car.fuelType
+            savedState[KEY_PHOTO] = car.photoPath
+            savedState[KEY_ORIGINAL_PHOTO] = car.photoPath
             savedState[KEY_LOADED] = true
             _carToFill.send(car)
         }
+    }
+
+    /** Uloží kopii vybrané fotky a ukáže ji ve formuláři. */
+    fun setPhoto(uri: Uri) {
+        if (isWorking) return
+        isWorking = true
+        viewModelScope.launch {
+            val newPath = photoStorage.importPhoto(uri)
+            if (newPath != null) {
+                deletePendingPhoto() // předchozí neuložený výběr už není potřeba
+                savedState[KEY_PHOTO] = newPath
+            } else {
+                _events.send(CarFormEvent.PHOTO_ERROR)
+            }
+            isWorking = false
+        }
+    }
+
+    /** Odebere fotku z formuláře. */
+    fun removePhoto() {
+        deletePendingPhoto()
+        savedState[KEY_PHOTO] = null
+    }
+
+    // Smaže fotku z formuláře, ale jen když ještě není v databázi
+    private fun deletePendingPhoto() {
+        if (photoPath.value != originalPhoto) photoStorage.delete(photoPath.value)
     }
 
     /** Skryje chybu pole, které uživatel právě opravuje. */
@@ -83,8 +125,8 @@ class CarFormViewModel(
 
     /** Zkontroluje pole a při úspěchu uloží auto. */
     fun save(input: CarFormInput) {
-        if (isSaving) return
-        isSaving = true
+        if (isWorking) return
+        isWorking = true
 
         viewModelScope.launch {
             val plate = CarValidator.normalizePlate(input.plate)
@@ -94,13 +136,10 @@ class CarFormViewModel(
 
             // fuel == null už hlídá validate, tady to potřebuje vědět i Kotlin
             if (errors.hasErrors || fuel == null) {
-                isSaving = false
+                isWorking = false
                 _events.send(CarFormEvent.INVALID)
                 return@launch
             }
-
-            // Původní auto, abychom při úpravě neztratili fotku
-            val original = if (isEditing) carRepository.getCar(carId).first() else null
 
             val car = Car(
                 id = carId, // 0 = databáze přidělí nové ID
@@ -115,11 +154,21 @@ class CarFormViewModel(
                 vin = CarValidator.normalizeVin(input.vin).ifEmpty { null },
                 engineCcm = CarValidator.parseEngine(input.engine), // "1,4" -> 1400
                 powerKw = input.power.toIntOrNull(),
-                photoPath = original?.photoPath
+                photoPath = photoPath.value
             )
             if (isEditing) carRepository.updateCar(car) else carRepository.addCar(car)
+            isSaved = true
+
+            // Vyměněnou nebo odebranou fotku smažeme až po uložení
+            if (originalPhoto != car.photoPath) photoStorage.delete(originalPhoto)
+
             _events.send(CarFormEvent.SAVED)
         }
+    }
+
+    /** Volá se po zavření formuláře (ne při otočení). Uklidí neuloženou fotku. */
+    override fun onCleared() {
+        if (!isSaved) deletePendingPhoto()
     }
 
     // Projde všechna pole podle kapitoly 3.8 specifikace
@@ -148,13 +197,19 @@ class CarFormViewModel(
 
     companion object {
         private const val KEY_FUEL = "fuel"
+        private const val KEY_PHOTO = "photo"
+        private const val KEY_ORIGINAL_PHOTO = "originalPhoto"
         private const val KEY_LOADED = "loaded"
 
-        /** Návod, jak ViewModel vytvořit: repository si vezme z AppContaineru. */
+        /** Návod, jak ViewModel vytvořit: závislosti si vezme z AppContaineru. */
         val Factory = viewModelFactory {
             initializer {
-                val app = this[APPLICATION_KEY] as ServisniKnizkaApp
-                CarFormViewModel(app.container.carRepository, createSavedStateHandle())
+                val container = (this[APPLICATION_KEY] as ServisniKnizkaApp).container
+                CarFormViewModel(
+                    container.carRepository,
+                    container.photoStorage,
+                    createSavedStateHandle()
+                )
             }
         }
     }

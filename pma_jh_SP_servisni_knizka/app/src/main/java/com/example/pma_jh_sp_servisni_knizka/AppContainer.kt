@@ -3,13 +3,14 @@ package com.example.pma_jh_sp_servisni_knizka
 import android.content.Context
 import androidx.room.Room
 import com.example.pma_jh_sp_servisni_knizka.data.ActiveCarStore
+import com.example.pma_jh_sp_servisni_knizka.data.PhotoStorage
 import com.example.pma_jh_sp_servisni_knizka.data.db.AppDatabase
 import com.example.pma_jh_sp_servisni_knizka.data.repository.CarRepository
 import com.example.pma_jh_sp_servisni_knizka.data.repository.DamageRepository
-import com.example.pma_jh_sp_servisni_knizka.data.PhotoStorage
 
 /**
  * Vytváří sdílené objekty na jednom místě, každý existuje jen jednou.
+ * Na pořadí záleží: co se používá níž, musí být vytvořené výš.
  */
 class AppContainer(context: Context) {
 
@@ -22,9 +23,14 @@ class AppContainer(context: Context) {
 
     val activeCarStore = ActiveCarStore(context)
 
-    val carRepository = CarRepository(database.carDao(), activeCarStore)
-
-    // Musí být nad repository, které ho používají
     val photoStorage = PhotoStorage(context)
 
-    val damageRepository = DamageRepository(database.damageRecordDao(), photoStorage)}
+    val carRepository = CarRepository(
+        database.carDao(),
+        database.damageRecordDao(),
+        activeCarStore,
+        photoStorage
+    )
+
+    val damageRepository = DamageRepository(database.damageRecordDao(), photoStorage)
+}
