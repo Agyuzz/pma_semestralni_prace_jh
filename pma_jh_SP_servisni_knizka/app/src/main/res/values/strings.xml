@@ -63,4 +63,41 @@
     <string name="garage_empty_title">V garáži je zatím prázdno</string>
     <string name="garage_empty_text">Přidejte své první auto a začněte vést jeho servisní knížku.</string>
 
+    <!-- Poškození -->
+    <string name="add_damage">Přidat poškození</string>
+    <string name="damage_empty_title">Žádná poškození</string>
+    <string name="damage_empty_text">Když se autu něco stane, zapište si to sem.</string>
+    <string name="damage_not_repaired">Neopraveno</string>
+    <string name="damage_repaired">Opraveno %1$s</string>
+    <string name="price_value">%1$s Kč</string>
+
+    <!-- Společné pro obrazovky, které potřebují aktivní auto -->
+    <string name="no_car_title">Zatím nemáte žádné auto</string>
+    <string name="no_car_text">Nejdřív přidejte auto, kterému budete vést záznamy.</string>
+
+    <!-- Formulář poškození -->
+    <string name="damage_form_title_new">Nové poškození</string>
+    <string name="damage_form_title_edit">Upravit poškození</string>
+    <string name="damage_title">Název *</string>
+    <string name="damage_date">Kdy se to stalo *</string>
+    <string name="damage_description">Co všechno je poškozené?</string>
+    <string name="damage_repair_section">Oprava</string>
+    <string name="damage_repair_date">Datum opravy</string>
+    <string name="damage_repair_hint">Nechte prázdné, dokud není opraveno</string>
+    <string name="damage_repair_cost">Cena opravy</string>
+    <string name="unit_czk">Kč</string>
+    <string name="pick_date">Vybrat datum</string>
+    <string name="clear_date">Vymazat datum</string>
+    <string name="delete_damage_title">Smazat poškození?</string>
+    <string name="delete_cannot_undo">Tuto akci nejde vrátit.</string>
+    <string name="error_damage_title">Zadejte název poškození</string>
+    <string name="error_repair_date">Oprava nemůže být dřív než poškození</string>
+    <string name="error_price">Zadejte platnou částku</string>
+
+    <!-- Fotografie -->
+    <string name="photo">Fotografie</string>
+    <string name="photo_pick">Vybrat fotografii</string>
+    <string name="photo_change">Změnit</string>
+    <string name="photo_remove">Odebrat</string>
+    <string name="photo_error">Fotografii se nepodařilo načíst</string>
 </resources>

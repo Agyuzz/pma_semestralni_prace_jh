@@ -1,15 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--  Damage: zatím jen zástupný text uprostřed obrazovky -->
+<!-- S4 Poškození: horní lišta, seznam, prázdný stav a tlačítko + -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Dočasný text -->
-    <TextView
-        android:id="@+id/tvPlaceholder"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Pod nadpisem se ukáže název aktivního auta (subtitle) -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/nav_damage" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDamages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="88dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_damage" />
+    </LinearLayout>
+
+    <!-- Prázdný stav: bez auta, nebo bez poškození -->
+    <include
+        android:id="@+id/empty"
+        layout="@layout/view_empty"
+        android:visibility="gone" />
+
+    <!-- Plovoucí tlačítko vpravo dole: přidat poškození -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddDamage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/nav_damage" />
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/add_damage"
+        android:src="@drawable/ic_add"
+        android:visibility="gone" />
 
 </FrameLayout>

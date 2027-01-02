@@ -44,7 +44,26 @@
         android:id="@+id/damageFragment"
         android:name="com.example.pma_jh_sp_servisni_knizka.ui.damage.DamageFragment"
         android:label="@string/nav_damage"
-        tools:layout="@layout/fragment_damage" />
+        tools:layout="@layout/fragment_damage">
+
+        <action
+            android:id="@+id/action_damage_to_damageForm"
+            app:destination="@id/damageFormFragment" />
+    </fragment>
+
+    <!-- S5 Formulář poškození -->
+    <fragment
+        android:id="@+id/damageFormFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.damageform.DamageFormFragment"
+        android:label="@string/damage_form_title_new"
+        tools:layout="@layout/fragment_damage_form">
+
+        <!-- Které poškození upravit, 0 = nové -->
+        <argument
+            android:name="damageId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
 
     <!-- S6 Servis -->
     <fragment
