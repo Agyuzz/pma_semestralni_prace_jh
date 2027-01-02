@@ -13,10 +13,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.NavHostFragment
 import com.example.pma_jh_sp_servisni_knizka.R
+import com.example.pma_jh_sp_servisni_knizka.data.entity.Car
 import com.example.pma_jh_sp_servisni_knizka.databinding.FragmentCarFormBinding
 import com.example.pma_jh_sp_servisni_knizka.domain.model.FuelType
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
+import com.example.pma_jh_sp_servisni_knizka.util.Formatters
 
 /**
  * S3 Formulář auta – založení a úprava auta.
@@ -52,6 +54,11 @@ class CarFormFragment : Fragment() {
     }
 
     private fun setupToolbar() {
+        // Nadpis podle toho, jestli auto zakládáme, nebo upravujeme
+        binding.toolbar.setTitle(
+            if (viewModel.isEditing) R.string.car_form_title_edit else R.string.car_form_title_new
+        )
+
         // Křížek zavře formulář a vrátí uživatele tam, odkud přišel
         binding.toolbar.setNavigationOnClickListener { close() }
 
@@ -67,15 +74,20 @@ class CarFormFragment : Fragment() {
     }
 
     private fun setupFuel() {
-        // Po otočení displeje vrátí dříve vybrané palivo (false = neotvírat nabídku)
-        val labels = resources.getStringArray(R.array.fuel_types)
-        viewModel.fuelType?.let { binding.actvFuel.setText(labels[it.ordinal], false) }
+        // Po otočení displeje vrátí dříve vybrané palivo
+        viewModel.fuelType?.let { showFuel(it) }
 
         // Pořadí v nabídce odpovídá pořadí ve FuelType
         binding.actvFuel.setOnItemClickListener { _, _, position, _ ->
             viewModel.fuelType = FuelType.entries[position]
             viewModel.clearError { it.copy(fuel = null) }
         }
+    }
+
+    /** Vypíše palivo česky. false = neotvírat přitom nabídku. */
+    private fun showFuel(fuel: FuelType) {
+        val labels = resources.getStringArray(R.array.fuel_types)
+        binding.actvFuel.setText(labels[fuel.ordinal], false)
     }
 
     /** Jakmile uživatel pole upraví, jeho chyba zmizí. */
@@ -85,6 +97,9 @@ class CarFormFragment : Fragment() {
         etModel.doAfterTextChanged { viewModel.clearError { it.copy(model = null) } }
         etYear.doAfterTextChanged { viewModel.clearError { it.copy(year = null) } }
         etPlate.doAfterTextChanged { viewModel.clearError { it.copy(plate = null) } }
+        etVin.doAfterTextChanged { viewModel.clearError { it.copy(vin = null) } }
+        etEngine.doAfterTextChanged { viewModel.clearError { it.copy(engine = null) } }
+        etPower.doAfterTextChanged { viewModel.clearError { it.copy(power = null) } }
         etKm.doAfterTextChanged { viewModel.clearError { it.copy(km = null) } }
     }
 
@@ -92,8 +107,9 @@ class CarFormFragment : Fragment() {
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                // Dvě sledování zároveň, každé ve vlastní coroutine
+                // Tři sledování zároveň, každé ve vlastní coroutine
                 launch { viewModel.errors.collect { showErrors(it) } }
+                launch { viewModel.carToFill.collect { fillForm(it) } }
                 launch {
                     viewModel.events.collect { event ->
                         when (event) {
@@ -106,13 +122,31 @@ class CarFormFragment : Fragment() {
         }
     }
 
+    /** Předvyplní pole údaji upravovaného auta. */
+    private fun fillForm(car: Car) = with(binding) {
+        etName.setText(car.name)
+        etBrand.setText(car.brand)
+        etModel.setText(car.model)
+        etYear.setText(car.year.toString())
+        etPlate.setText(car.licensePlate)
+        etVin.setText(car.vin.orEmpty()) // orEmpty: null -> prázdný text
+        // ?.let = převeď, jen když je objem vyplněný
+        etEngine.setText(car.engineCcm?.let { Formatters.liters(it) }.orEmpty())
+        etPower.setText(car.powerKw?.toString().orEmpty())
+        etKm.setText(car.currentKm.toString())
+        showFuel(car.fuelType)
+    }
+
     private fun showErrors(errors: CarFormErrors) = with(binding) {
         setError(tilName, errors.name)
         setError(tilBrand, errors.brand)
         setError(tilModel, errors.model)
         setError(tilYear, errors.year)
         setError(tilPlate, errors.plate)
+        setError(tilVin, errors.vin)
         setError(tilFuel, errors.fuel)
+        setError(tilEngine, errors.engine)
+        setError(tilPower, errors.power)
         setError(tilKm, errors.km)
     }
 
@@ -123,13 +157,17 @@ class CarFormFragment : Fragment() {
 
     /** Přesune kurzor na první chybné pole, formulář se k němu sám posune. */
     private fun focusFirstError(errors: CarFormErrors) {
+        // Pořadí odpovídá pořadí polí na obrazovce
         val field = when {
             errors.name != null -> binding.etName
             errors.brand != null -> binding.etBrand
             errors.model != null -> binding.etModel
             errors.year != null -> binding.etYear
             errors.plate != null -> binding.etPlate
+            errors.vin != null -> binding.etVin
             errors.fuel != null -> binding.actvFuel
+            errors.engine != null -> binding.etEngine
+            errors.power != null -> binding.etPower
             errors.km != null -> binding.etKm
             else -> null
         }
@@ -143,6 +181,9 @@ class CarFormFragment : Fragment() {
         model = textOf(binding.etModel),
         year = textOf(binding.etYear),
         plate = textOf(binding.etPlate),
+        vin = textOf(binding.etVin),
+        engine = textOf(binding.etEngine),
+        power = textOf(binding.etPower),
         km = textOf(binding.etKm)
     )
 

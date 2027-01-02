@@ -5,6 +5,7 @@ import com.example.pma_jh_sp_servisni_knizka.data.dao.CarDao
 import com.example.pma_jh_sp_servisni_knizka.data.entity.Car
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import com.example.pma_jh_sp_servisni_knizka.data.dao.CarCounts
 
 /**
  * Práce s auty včetně pravidel pro aktivní auto.
@@ -55,4 +56,7 @@ class CarRepository(
         val firstCar = carDao.getAll().first().firstOrNull()
         activeCarStore.setActiveCar(firstCar?.id)
     }
+
+    /** Počty navázaných údajů pro potvrzení smazání. */
+    suspend fun getCounts(carId: Long): CarCounts = carDao.getCounts(carId)
 }

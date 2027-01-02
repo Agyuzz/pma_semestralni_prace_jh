@@ -8,6 +8,8 @@ import androidx.room.Update
 import com.example.pma_jh_sp_servisni_knizka.data.entity.Car
 import kotlinx.coroutines.flow.Flow
 
+/** Kolik údajů patří k autu, ukazuje se před smazáním. */
+data class CarCounts(val items: Int, val records: Int, val damages: Int)
 /**
  * Operace s tabulkou aut.
  */
@@ -38,4 +40,17 @@ interface CarDao {
     /** Kolik JINÝCH aut má tuto SPZ. excludeId = auto, které se nepočítá (při úpravě). */
     @Query("SELECT COUNT(*) FROM car WHERE licensePlate = :plate AND id != :excludeId")
     suspend fun countByPlate(plate: String, excludeId: Long): Int
+
+    /** Tři počty jedním dotazem. Názvy za AS odpovídají polím v CarCounts. */
+    @Query(
+        """
+        SELECT
+            (SELECT COUNT(*) FROM service_item WHERE carId = :carId) AS items,
+            (SELECT COUNT(*) FROM service_record
+                INNER JOIN service_item ON service_item.id = service_record.serviceItemId
+                WHERE service_item.carId = :carId) AS records,
+            (SELECT COUNT(*) FROM damage_record WHERE carId = :carId) AS damages
+        """
+    )
+    suspend fun getCounts(carId: Long): CarCounts
 }

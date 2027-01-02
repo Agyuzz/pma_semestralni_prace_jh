@@ -2,4 +2,5 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.ksp) apply false // jen zpřístupní plugin modulům
+    alias(libs.plugins.navigation.safeargs) apply false
 }

@@ -1,17 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- S2 Garáž: zatím jen zástupný text uprostřed obrazovky -->
+<!-- S2 Garáž: horní lišta, seznam aut a tlačítko + nad ním -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Dočasný text-->
-    <TextView
-        android:id="@+id/tvPlaceholder"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/nav_garage" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/nav_garage" />
+
+        <!-- paddingBottom = poslední kartu nezakryje tlačítko +
+             clipToPadding false = karty při posouvání projíždějí i tímto místem -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCars"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="88dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_car" />
+    </LinearLayout>
+
+    <!-- Prázdný stav, zobrazí se jen bez aut -->
+    <include
+        android:id="@+id/empty"
+        layout="@layout/view_empty"
+        android:visibility="gone" />
+
+    <!-- Plovoucí tlačítko vpravo dole: přidat auto -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAddCar"
         android:layout_width="wrap_content"

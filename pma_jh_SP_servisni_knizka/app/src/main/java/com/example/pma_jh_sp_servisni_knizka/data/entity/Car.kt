@@ -23,5 +23,8 @@ data class Car(
     val licensePlate: String,       // velká písmena bez mezer
     val fuelType: FuelType,
     val currentKm: Int,
+    val vin: String? = null,        // 17 znaků, null = neuvedeno
+    val engineCcm: Int? = null,     // obsah motoru v cm³, null = neuvedeno
+    val powerKw: Int? = null,       // výkon motoru v kW, null = neuvedeno
     val photoPath: String? = null   // ? = nepovinné, cesta k souboru s fotkou
 )

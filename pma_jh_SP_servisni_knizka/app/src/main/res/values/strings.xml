@@ -19,6 +19,11 @@
     <string name="car_fuel">Palivo *</string>
     <string name="car_km">Stav tachometru *</string>
     <string name="unit_km">km</string>
+    <string name="car_vin">VIN</string>
+    <string name="car_engine">Obsah motoru</string>
+    <string name="car_power">Výkon</string>
+    <string name="unit_liters">l</string>
+    <string name="unit_kw">kW</string>
 
     <!-- Nabídka paliv. Pořadí MUSÍ odpovídat pořadí v enumu FuelType -->
     <string-array name="fuel_types">
@@ -39,5 +44,23 @@
     <string name="error_car_plate_taken">Auto s touto SPZ už existuje</string>
     <string name="error_car_fuel">Vyberte palivo</string>
     <string name="error_car_km">Zadejte platný stav km</string>
+    <string name="error_car_vin">VIN musí mít 17 znaků (bez I, O, Q)</string>
+    <string name="error_car_engine">Zadejte např. 1,4</string>
+    <string name="error_car_power">Zadejte např. 70</string>
+
+    <!-- Garáž. %1$s, %2$s... = místa, kam se doplní hodnoty -->
+    <string name="car_active">Aktivní</string>
+    <string name="car_subtitle">%1$s %2$s · %3$d</string>
+    <string name="km_value">%1$s km</string>
+    <string name="car_form_title_edit">Upravit auto</string>
+    <string name="edit">Upravit</string>
+    <string name="more_options">Další možnosti</string>
+    <string name="delete">Smazat</string>
+    <string name="cancel">Zrušit</string>
+    <!-- \n = nový řádek -->
+    <string name="delete_car_title">Smazat auto %1$s?</string>
+    <string name="delete_car_message">Smaže se i vše, co k němu patří:\n\nSledované položky: %1$d\nServisní záznamy: %2$d\nPoškození: %3$d\n\nTuto akci nejde vrátit.</string>
+    <string name="garage_empty_title">V garáži je zatím prázdno</string>
+    <string name="garage_empty_text">Přidejte své první auto a začněte vést jeho servisní knížku.</string>
 
 </resources>

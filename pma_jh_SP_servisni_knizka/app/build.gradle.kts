@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp) // zapne generování kódu v aplikaci
+    alias(libs.plugins.navigation.safeargs) // generuje třídy *Directions z nav_graph
 
 }
 

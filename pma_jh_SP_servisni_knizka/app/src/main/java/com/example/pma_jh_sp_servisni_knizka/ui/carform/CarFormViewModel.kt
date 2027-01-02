@@ -21,14 +21,21 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import kotlinx.coroutines.flow.first
 
 /**
- * Logika formuláře auta: kontrola polí a uložení.
+ * Logika formuláře auta: načtení, kontrola polí a uložení.
  */
 class CarFormViewModel(
     private val carRepository: CarRepository,
     private val savedState: SavedStateHandle // přežije i ukončení aplikace systémem
 ) : ViewModel() {
+
+    // Argument z navigace, 0 = nové auto
+    private val carId: Long = savedState["carId"] ?: 0L
+
+    /** true = upravujeme existující auto. */
+    val isEditing: Boolean = carId != 0L
 
     /** Vybrané palivo, null = zatím nevybráno. */
     var fuelType: FuelType?
@@ -45,8 +52,29 @@ class CarFormViewModel(
     private val _events = Channel<CarFormEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    // Auto, kterým se má formulář jednou předvyplnit
+    private val _carToFill = Channel<Car>(Channel.BUFFERED)
+    val carToFill = _carToFill.receiveAsFlow()
+
     // Brání dvojímu uložení při rychlém dvojkliku
     private var isSaving = false
+
+    // init se spustí při vytvoření ViewModelu, tedy ne po otočení displeje
+    init {
+        if (isEditing) loadCar()
+    }
+
+    /** Načte upravované auto, ale jen poprvé, ať nepřepíše rozepsané změny. */
+    private fun loadCar() {
+        if (savedState.get<Boolean>(KEY_LOADED) == true) return
+
+        viewModelScope.launch {
+            val car = carRepository.getCar(carId).first() ?: return@launch
+            fuelType = car.fuelType
+            savedState[KEY_LOADED] = true
+            _carToFill.send(car)
+        }
+    }
 
     /** Skryje chybu pole, které uživatel právě opravuje. */
     fun clearError(change: (CarFormErrors) -> CarFormErrors) {
@@ -71,17 +99,25 @@ class CarFormViewModel(
                 return@launch
             }
 
-            carRepository.addCar(
-                Car(
-                    name = input.name,
-                    brand = input.brand,
-                    model = input.model,
-                    year = input.year.toInt(), // bezpečné, číslo už prošlo kontrolou
-                    licensePlate = plate,
-                    fuelType = fuel,
-                    currentKm = input.km.toInt()
-                )
+            // Původní auto, abychom při úpravě neztratili fotku
+            val original = if (isEditing) carRepository.getCar(carId).first() else null
+
+            val car = Car(
+                id = carId, // 0 = databáze přidělí nové ID
+                name = input.name,
+                brand = input.brand,
+                model = input.model,
+                year = input.year.toInt(), // bezpečné, číslo už prošlo kontrolou
+                licensePlate = plate,
+                fuelType = fuel,
+                currentKm = input.km.toInt(),
+                // ifEmpty { null } = prázdné pole se uloží jako "neuvedeno"
+                vin = CarValidator.normalizeVin(input.vin).ifEmpty { null },
+                engineCcm = CarValidator.parseEngine(input.engine), // "1,4" -> 1400
+                powerKw = input.power.toIntOrNull(),
+                photoPath = original?.photoPath
             )
+            if (isEditing) carRepository.updateCar(car) else carRepository.addCar(car)
             _events.send(CarFormEvent.SAVED)
         }
     }
@@ -96,15 +132,23 @@ class CarFormViewModel(
         brand = CarValidator.text(input.brand, 30, R.string.error_car_brand),
         model = CarValidator.text(input.model, 30, R.string.error_car_model),
         year = CarValidator.year(input.year, LocalDate.now().year),
-        // Nejdřív tvar SPZ, a jen když je v pořádku, dotaz do databáze
+        // Nejdřív tvar SPZ, pak dotaz do databáze. carId = vlastní SPZ se nepočítá
         plate = CarValidator.plate(plate)
-            ?: if (carRepository.isPlateTaken(plate)) R.string.error_car_plate_taken else null,
+            ?: if (carRepository.isPlateTaken(plate, carId)) {
+                R.string.error_car_plate_taken
+            } else {
+                null
+            },
+        vin = CarValidator.vin(CarValidator.normalizeVin(input.vin)),
         fuel = if (fuel == null) R.string.error_car_fuel else null,
+        engine = CarValidator.engine(input.engine),
+        power = CarValidator.power(input.power),
         km = CarValidator.km(input.km)
     )
 
     companion object {
         private const val KEY_FUEL = "fuel"
+        private const val KEY_LOADED = "loaded"
 
         /** Návod, jak ViewModel vytvořit: repository si vezme z AppContaineru. */
         val Factory = viewModelFactory {

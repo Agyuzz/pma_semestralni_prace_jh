@@ -30,7 +30,14 @@
         android:id="@+id/carFormFragment"
         android:name="com.example.pma_jh_sp_servisni_knizka.ui.carform.CarFormFragment"
         android:label="@string/car_form_title_new"
-        tools:layout="@layout/fragment_car_form" />
+        tools:layout="@layout/fragment_car_form">
+
+        <!-- Které auto upravit, 0 = nové auto -->
+        <argument
+            android:name="carId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
 
     <!-- S4 Poškození -->
     <fragment

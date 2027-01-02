@@ -11,6 +11,7 @@ import com.example.pma_jh_sp_servisni_knizka.data.entity.Car
 import com.example.pma_jh_sp_servisni_knizka.data.entity.DamageRecord
 import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceItem
 import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceRecord
+import androidx.room.AutoMigration
 
 /**
  * Databáze aplikace: seznam tabulek a přístup k jejich DAO.
@@ -23,8 +24,13 @@ import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceRecord
         ServiceRecord::class,
         DamageRecord::class
     ],
-    version = 1,          // zvyšuje se při změně tabulek
-    exportSchema = true   // uloží popis tabulek do složky app/schemas
+    version = 3,          // zvyšuje se při změně tabulek
+    exportSchema = true,   // uloží popis tabulek do složky app/schema
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3)
+    ]
+
 )
 @TypeConverters(Converters::class) // zapne náš převod data
 abstract class AppDatabase : RoomDatabase() {

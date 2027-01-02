@@ -117,6 +117,23 @@ actv = AutoCompleteTextView (výběr)
                 android:layout_marginBottom="12dp"
                 android:hint="@string/car_plate">
 
+                <!-- VIN: nepovinný -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilVin"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:hint="@string/car_vin">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etVin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapCharacters|textNoSuggestions"
+                        android:maxLength="20" />
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPlate"
                     android:layout_width="match_parent"
@@ -143,6 +160,53 @@ actv = AutoCompleteTextView (výběr)
                     android:saveEnabled="false"
                     app:simpleItems="@array/fuel_types" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Objem a výkon vedle sebe, každý zabere polovinu (weight 1) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Objem motoru: digits povolí číslice, čárku i tečku -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilEngine"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:hint="@string/car_engine"
+                    app:suffixText="@string/unit_liters">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEngine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:digits="0123456789.,"
+                        android:inputType="numberDecimal"
+                        android:maxLength="4" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Výkon motoru -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPower"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/car_power"
+                    app:suffixText="@string/unit_kw">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPower"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="4" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
 
             <!-- Stav tachometru: suffixText = jednotka vpravo v poli -->
             <com.google.android.material.textfield.TextInputLayout
