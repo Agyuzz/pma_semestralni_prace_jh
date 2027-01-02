@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp) // zapne generování kódu v aplikaci
+
 }
 
 android {
@@ -35,6 +37,12 @@ android {
     }
 }
 
+// Samostatný blok, patří MIMO android { }
+ksp {
+    // Sem Room uloží popis struktury databáze (hodí se při změnách tabulek)
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -49,4 +57,7 @@ dependencies {
     //navigace
     implementation("androidx.navigation:navigation-fragment-ktx:2.8.5")
     implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler) // ksp místo implementation = jen při překladu
+
 }
