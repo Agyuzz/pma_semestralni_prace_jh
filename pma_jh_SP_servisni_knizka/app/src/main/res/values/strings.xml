@@ -1,6 +1,5 @@
 <resources>
-    <string name="app_name">Serviska</string>
-    <!-- Názvy záložek ve spodní navigační liště -->
+    <string name="app_name">Servisní knížka</string>
     <string name="nav_overview">Přehled</string>
     <string name="nav_garage">Garáž</string>
     <string name="nav_damage">Poškození</string>
@@ -158,4 +157,14 @@
     <string name="due_not_recorded">Zapište první servis, ať jde spočítat termín.</string>
     <string name="due_no_interval">Termín se nehlídá.</string>
     <string name="last_service">Naposledy %1$s · %2$s km</string>
+
+    <!-- Přehled -->
+    <string name="update_km">Aktualizovat km</string>
+    <string name="change_car">Změnit auto</string>
+    <string name="deadlines_title">Nejbližší termíny</string>
+    <string name="show_all">Zobrazit vše</string>
+    <string name="all_good">Vše v pořádku, nic se neblíží.</string>
+    <string name="overview_no_items">Zatím nesledujete žádnou položku.</string>
+    <string name="overview_no_records">Zapište první servis, ať jde spočítat termíny.</string>
+    <string name="error_km_lower">Nesmí být méně než %1$s km</string>
 </resources>
