@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barvy pro TMAVÝ motiv. Názvy se MUSÍ shodovat s values/colors.xml -->
+<resources>
+        <!-- Hlavní barva -->
+        <color name="primary">#8BD0F0</color>
+        <color name="on_primary">#003547</color>
+        <color name="primary_container">#004D65</color>
+        <color name="on_primary_container">#C4E7F6</color>
+
+        <!-- Doplňková barva -->
+        <color name="secondary">#B5CAD5</color>
+        <color name="on_secondary">#20333C</color>
+        <color name="secondary_container">#374A53</color>
+        <color name="on_secondary_container">#D1E6F2</color>
+
+        <!-- Zvýraznění -->
+        <color name="tertiary">#FFB783</color>
+        <color name="on_tertiary">#4F2500</color>
+        <color name="tertiary_container">#703700</color>
+        <color name="on_tertiary_container">#FFDCC2</color>
+
+        <!-- Chyby ve formulářích -->
+        <color name="error">#FFB4AB</color>
+        <color name="on_error">#690005</color>
+        <color name="error_container">#93000A</color>
+        <color name="on_error_container">#FFDAD6</color>
+
+        <!-- Pozadí obrazovek a běžný text -->
+        <color name="surface">#0F1417</color>
+        <color name="on_surface">#DEE3E6</color>
+        <color name="surface_variant">#40484C</color>
+        <color name="on_surface_variant">#C0C8CD</color>
+
+        <!-- Plochy nad pozadím: karty, spodní lišta, dialogy -->
+        <color name="surface_container_lowest">#0A0F12</color>
+        <color name="surface_container_low">#171C1F</color>
+        <color name="surface_container">#1B2023</color>
+        <color name="surface_container_high">#252B2E</color>
+        <color name="surface_container_highest">#303639</color>
+
+        <!-- Okraje polí a oddělovače -->
+        <color name="outline">#8A9297</color>
+        <color name="outline_variant">#40484C</color>
+
+        <!-- Obrácené barvy: Snackbar -->
+        <color name="inverse_surface">#DEE3E6</color>
+        <color name="inverse_on_surface">#2C3134</color>
+        <color name="inverse_primary">#0B5C7A</color>
+
+        <!-- Stavy servisních termínů -->
+        <color name="status_ok">#8FD9AB</color>
+        <color name="status_ok_container">#0F4D2B</color>
+        <color name="status_soon">#FFD98A</color>
+        <color name="status_soon_container">#5C3E00</color>
+        <color name="status_overdue">#FFDAD6</color>
+        <color name="status_overdue_container">#93000A</color>
+        <color name="status_neutral">#C3CED5</color>
+        <color name="status_neutral_container">#3A464D</color>
+</resources>

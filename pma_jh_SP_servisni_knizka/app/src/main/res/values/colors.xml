@@ -1,5 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- Barvy pro SVĚTLÝ motiv. Tmavé verze jsou ve values-night/colors.xml -->
+<!-- "on_xyz" = barva textu a ikon, které leží na barvě "xyz" -->
+
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Hlavní barva: tlačítka, aktivní prvky, akcenty -->
+    <color name="primary">#0B5C7A</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#C4E7F6</color>
+    <color name="on_primary_container">#001F2B</color>
+
+    <!-- Doplňková barva: méně důležité prvky, vybraná záložka -->
+    <color name="secondary">#4E616B</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#D1E6F2</color>
+    <color name="on_secondary_container">#0A1E27</color>
+
+    <!-- Zvýraznění: drobné akcenty -->
+    <color name="tertiary">#9A4A00</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#FFDCC2</color>
+    <color name="on_tertiary_container">#301400</color>
+
+    <!-- Chyby ve formulářích -->
+    <color name="error">#BA1A1A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#410002</color>
+
+    <!-- Pozadí obrazovek a běžný text -->
+    <color name="surface">#F6FAFC</color>
+    <color name="on_surface">#171C1F</color>
+    <color name="surface_variant">#DCE4E9</color>
+    <color name="on_surface_variant">#40484C</color>
+
+    <!-- Plochy nad pozadím: karty, spodní lišta, dialogy -->
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#F0F4F7</color>
+    <color name="surface_container">#EAEFF2</color>
+    <color name="surface_container_high">#E4E9EC</color>
+    <color name="surface_container_highest">#DEE3E6</color>
+
+    <!-- Okraje polí a oddělovače -->
+    <color name="outline">#70787D</color>
+    <color name="outline_variant">#C0C8CD</color>
+
+    <!-- Obrácené barvy: Snackbar (krátká zpráva dole) -->
+    <color name="inverse_surface">#2C3134</color>
+    <color name="inverse_on_surface">#EDF1F4</color>
+    <color name="inverse_primary">#8BD0F0</color>
+
+    <!-- Stavy servisních termínů, použijeme je ve fázi 6 -->
+    <color name="status_ok">#1E6B40</color>
+    <color name="status_ok_container">#D3F0DD</color>
+    <color name="status_soon">#7A5200</color>
+    <color name="status_soon_container">#FFE8B0</color>
+    <color name="status_overdue">#93000A</color>
+    <color name="status_overdue_container">#FFDAD6</color>
+    <color name="status_neutral">#4A5A63</color>
+    <color name="status_neutral_container">#E3E9ED</color>
 </resources>
