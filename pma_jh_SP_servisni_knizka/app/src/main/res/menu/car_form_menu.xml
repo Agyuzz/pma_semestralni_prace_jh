@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Akce v horní liště formuláře auta -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- showAsAction="always" = vždy vidět, neschová se pod tři tečky -->
+    <item
+        android:id="@+id/action_save"
+        android:title="@string/save"
+        app:showAsAction="always" />
+
+</menu>
