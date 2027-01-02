@@ -6,4 +6,10 @@
     <string name="nav_damage">Poškození</string>
     <string name="nav_service">Servis</string>
 
+    <!-- Formulář auta -->
+    <string name="add_car">Přidat auto</string>
+    <string name="car_form_title_new">Nové auto</string>
+    <string name="close">Zavřít</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.pma_jh_sp_servisni_knizka.databinding.FragmentGarageBinding
+import androidx.navigation.fragment.NavHostFragment
+import com.example.pma_jh_sp_servisni_knizka.R
 
 /**
  * S2 Garáž – seznam aut a výběr aktivního auta.
@@ -26,6 +28,17 @@ class GarageFragment : Fragment() {
     ): View {
         _binding = FragmentGarageBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    // View už existuje, můžeme nastavit reakce na klepnutí
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        //tlačítko + otevře formulář nového auta
+        binding.fabAddCar.setOnClickListener {
+            NavHostFragment.findNavController(this)
+                .navigate(R.id.action_garage_to_carForm)
+        }
     }
 
     // View zaniká, uvolněním bindingu předejdeme úniku paměti

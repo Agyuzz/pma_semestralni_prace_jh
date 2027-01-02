@@ -20,6 +20,18 @@
         android:label="@string/nav_garage"
         tools:layout="@layout/fragment_garage" />
 
+    <!-- action = pojmenovaná cesta na jinou obrazovku -->
+    <action
+        android:id="@+id/action_garage_to_carForm"
+        app:destination="@+id/carFormFragment" />
+
+    <!-- S3 Formulář auta (není v menu, proto se na něm lišta skryje) -->
+    <fragment
+        android:id="@+id/carFormFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.carform.CarFormFragment"
+        android:label="@string/car_form_title_new"
+        tools:layout="@layout/fragment_car_form" />
+
     <!-- S4 Poškození -->
     <fragment
         android:id="@+id/damageFragment"
