@@ -10,11 +10,11 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.pma_jh_sp_servisni_knizka.ServisniKnizkaApp
 import com.example.pma_jh_sp_servisni_knizka.data.ActiveCarStore
 import com.example.pma_jh_sp_servisni_knizka.data.entity.DamageRecord
-import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceItem
 import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceRecord
 import com.example.pma_jh_sp_servisni_knizka.data.repository.CarRepository
 import com.example.pma_jh_sp_servisni_knizka.data.repository.DamageRepository
 import com.example.pma_jh_sp_servisni_knizka.data.repository.ServiceRepository
+import com.example.pma_jh_sp_servisni_knizka.domain.model.ServiceItemStatus
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,7 +29,7 @@ sealed interface ServiceUiState {
     data object NoCar : ServiceUiState   // není žádné aktivní auto
     data class Content(
         val carName: String,
-        val items: List<ServiceItem>,
+        val items: List<ServiceItemStatus>, // položky i s vypočítaným stavem
         val history: List<HistoryEntry>
     ) : ServiceUiState
 }
@@ -58,17 +58,17 @@ class ServiceViewModel(
                 // Přepočítá se při změně kteréhokoli ze čtyř zdrojů
                 combine(
                     carRepository.getCar(carId),
-                    serviceRepository.getItems(carId),
+                    serviceRepository.getItemStatuses(carId),
                     serviceRepository.getRecords(carId),
                     damageRepository.getByCar(carId)
-                ) { car, items, records, damages ->
+                ) { car, statuses, records, damages ->
                     if (car == null) {
                         ServiceUiState.NoCar
                     } else {
                         ServiceUiState.Content(
                             carName = car.name,
-                            items = items,
-                            history = buildHistory(items, records, damages)
+                            items = statuses,
+                            history = buildHistory(statuses, records, damages)
                         )
                     }
                 }
@@ -86,12 +86,12 @@ class ServiceViewModel(
 
     /** Spojí servisy a opravená poškození do jednoho seznamu od nejnovějšího. */
     private fun buildHistory(
-        items: List<ServiceItem>,
+        statuses: List<ServiceItemStatus>,
         records: List<ServiceRecord>,
         damages: List<DamageRecord>
     ): List<HistoryEntry> {
         // Slovník ID -> název, ať nemusíme položku hledat pro každý záznam znovu
-        val itemNames = items.associate { it.id to it.name }
+        val itemNames = statuses.associate { it.item.id to it.item.name }
 
         // mapNotNull vynechá to, pro co vyjde null
         val services = records.mapNotNull { record ->

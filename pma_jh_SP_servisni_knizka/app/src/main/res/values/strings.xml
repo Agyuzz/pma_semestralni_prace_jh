@@ -142,4 +142,20 @@
     <string name="history_empty_text">Až něco na autě uděláte, zapište to sem.</string>
     <string name="history_repair">Oprava: %1$s</string>
     <string name="history_date_km">%1$s · %2$s km</string>
+
+    <!-- Stavy termínů -->
+    <string name="state_ok">V pořádku</string>
+    <string name="state_soon">Blíží se</string>
+    <string name="state_overdue">Po termínu</string>
+    <string name="state_not_recorded">Nezaznamenáno</string>
+    <string name="state_no_interval">Bez intervalu</string>
+
+    <!-- Kdy je položka na řadě -->
+    <string name="due_km_left">zbývá %1$s km</string>
+    <string name="due_km_over">přejeto o %1$s km</string>
+    <string name="due_date">do %1$s</string>
+    <string name="due_date_over">mělo být do %1$s</string>
+    <string name="due_not_recorded">Zapište první servis, ať jde spočítat termín.</string>
+    <string name="due_no_interval">Termín se nehlídá.</string>
+    <string name="last_service">Naposledy %1$s · %2$s km</string>
 </resources>

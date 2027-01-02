@@ -4,11 +4,15 @@ import androidx.room.withTransaction
 import com.example.pma_jh_sp_servisni_knizka.data.db.AppDatabase
 import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceItem
 import com.example.pma_jh_sp_servisni_knizka.data.entity.ServiceRecord
+import com.example.pma_jh_sp_servisni_knizka.domain.ServiceCalculator
+import com.example.pma_jh_sp_servisni_knizka.domain.model.ServiceItemStatus
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import java.time.LocalDate
 
 /**
- * Práce se servisem: sledované položky a jejich záznamy.
+ * Práce se servisem: sledované položky, jejich záznamy a termíny.
  * Dostává celou databázi, protože potřebuje spouštět transakce.
  */
 class ServiceRepository(private val database: AppDatabase) {
@@ -22,6 +26,37 @@ class ServiceRepository(private val database: AppDatabase) {
     fun getItems(carId: Long): Flow<List<ServiceItem>> = itemDao.getByCar(carId)
 
     fun getItem(id: Long): Flow<ServiceItem?> = itemDao.getById(id)
+
+    /**
+     * Položky auta s vypočítaným stavem, nejnaléhavější první.
+     * Přepočítá se při změně tachometru, položek i záznamů.
+     */
+    fun getItemStatuses(carId: Long): Flow<List<ServiceItemStatus>> =
+        combine(
+            carDao.getById(carId),
+            itemDao.getByCar(carId),
+            recordDao.getByCar(carId)
+        ) { car, items, records ->
+            if (car == null) return@combine emptyList()
+
+            // Rozdělí záznamy podle položky: ID položky -> její záznamy
+            val recordsByItem = records.groupBy { it.serviceItemId }
+            val today = LocalDate.now()
+
+            items
+                .map { item ->
+                    ServiceCalculator.calculate(
+                        item = item,
+                        records = recordsByItem[item.id].orEmpty(),
+                        currentKm = car.currentKm,
+                        today = today
+                    )
+                }
+                // Nejdřív podle stavu, ve stejném stavu podle spotřebovaného intervalu
+                .sortedWith(
+                    compareBy<ServiceItemStatus> { it.state }.thenByDescending { it.usage }
+                )
+        }
 
     /**
      * Zjistí, jestli auto už má položku s tímto názvem.
