@@ -18,6 +18,10 @@ class CarRepository(
 
     fun getCar(id: Long): Flow<Car?> = carDao.getById(id)
 
+    /** Zjistí, jestli SPZ už má jiné auto. U nového auta je excludeId 0. */
+    suspend fun isPlateTaken(plate: String, excludeId: Long = 0): Boolean =
+        carDao.countByPlate(plate, excludeId) > 0
+
     /** Přidá auto. Pokud žádné není aktivní, rovnou ho aktivuje (F4). */
     suspend fun addCar(car: Car): Long {
         val id = carDao.insert(car)

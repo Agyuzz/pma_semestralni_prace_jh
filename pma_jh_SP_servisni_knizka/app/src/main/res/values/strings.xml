@@ -30,4 +30,14 @@
         <item>Elektro</item>
     </string-array>
 
+    <!-- Chyby ve formuláři auta -->
+    <string name="error_car_name">Zadejte název auta</string>
+    <string name="error_car_brand">Zadejte značku</string>
+    <string name="error_car_model">Zadejte model</string>
+    <string name="error_car_year">Zadejte platný rok</string>
+    <string name="error_car_plate">SPZ je neplatná</string>
+    <string name="error_car_plate_taken">Auto s touto SPZ už existuje</string>
+    <string name="error_car_fuel">Vyberte palivo</string>
+    <string name="error_car_km">Zadejte platný stav km</string>
+
 </resources>

@@ -59,5 +59,8 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler) // ksp místo implementation = jen při překladu
-
+    //viewModel
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.runtime)
+    implementation(libs.androidx.fragment)
 }

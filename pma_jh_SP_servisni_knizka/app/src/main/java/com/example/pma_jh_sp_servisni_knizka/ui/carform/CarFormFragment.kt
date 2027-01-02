@@ -4,9 +4,19 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.NavHostFragment
+import com.example.pma_jh_sp_servisni_knizka.R
 import com.example.pma_jh_sp_servisni_knizka.databinding.FragmentCarFormBinding
+import com.example.pma_jh_sp_servisni_knizka.domain.model.FuelType
+import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.launch
 
 /**
  * S3 Formulář auta – založení a úprava auta.
@@ -18,6 +28,9 @@ class CarFormFragment : Fragment() {
 
     // Pohodlný přístup bez otazníků, používat jen mezi onCreateView a onDestroyView
     private val binding get() = _binding!!
+
+    // ViewModel se vytvoří při prvním použití a přežije otočení displeje
+    private val viewModel: CarFormViewModel by viewModels { CarFormViewModel.Factory }
 
     // Vytvoří view z fragment_car_form.xml
     override fun onCreateView(
@@ -32,11 +45,112 @@ class CarFormFragment : Fragment() {
     // View už existuje, můžeme nastavit reakce na klepnutí
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupToolbar()
+        setupFuel()
+        setupErrorClearing()
+        observeViewModel()
+    }
 
+    private fun setupToolbar() {
         // Křížek zavře formulář a vrátí uživatele tam, odkud přišel
-        binding.toolbar.setNavigationOnClickListener {
-            NavHostFragment.findNavController(this).popBackStack()
+        binding.toolbar.setNavigationOnClickListener { close() }
+
+        // Uložit: true = klepnutí jsme zpracovali
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_save) {
+                viewModel.save(readInput())
+                true
+            } else {
+                false
+            }
         }
+    }
+
+    private fun setupFuel() {
+        // Po otočení displeje vrátí dříve vybrané palivo (false = neotvírat nabídku)
+        val labels = resources.getStringArray(R.array.fuel_types)
+        viewModel.fuelType?.let { binding.actvFuel.setText(labels[it.ordinal], false) }
+
+        // Pořadí v nabídce odpovídá pořadí ve FuelType
+        binding.actvFuel.setOnItemClickListener { _, _, position, _ ->
+            viewModel.fuelType = FuelType.entries[position]
+            viewModel.clearError { it.copy(fuel = null) }
+        }
+    }
+
+    /** Jakmile uživatel pole upraví, jeho chyba zmizí. */
+    private fun setupErrorClearing() = with(binding) {
+        etName.doAfterTextChanged { viewModel.clearError { it.copy(name = null) } }
+        etBrand.doAfterTextChanged { viewModel.clearError { it.copy(brand = null) } }
+        etModel.doAfterTextChanged { viewModel.clearError { it.copy(model = null) } }
+        etYear.doAfterTextChanged { viewModel.clearError { it.copy(year = null) } }
+        etPlate.doAfterTextChanged { viewModel.clearError { it.copy(plate = null) } }
+        etKm.doAfterTextChanged { viewModel.clearError { it.copy(km = null) } }
+    }
+
+    /** Sleduje ViewModel, ale jen když je obrazovka vidět (STARTED). */
+    private fun observeViewModel() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // Dvě sledování zároveň, každé ve vlastní coroutine
+                launch { viewModel.errors.collect { showErrors(it) } }
+                launch {
+                    viewModel.events.collect { event ->
+                        when (event) {
+                            CarFormEvent.SAVED -> close()
+                            CarFormEvent.INVALID -> focusFirstError(viewModel.errors.value)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun showErrors(errors: CarFormErrors) = with(binding) {
+        setError(tilName, errors.name)
+        setError(tilBrand, errors.brand)
+        setError(tilModel, errors.model)
+        setError(tilYear, errors.year)
+        setError(tilPlate, errors.plate)
+        setError(tilFuel, errors.fuel)
+        setError(tilKm, errors.km)
+    }
+
+    // null hlášku skryje
+    private fun setError(layout: TextInputLayout, errorRes: Int?) {
+        layout.error = errorRes?.let { getString(it) }
+    }
+
+    /** Přesune kurzor na první chybné pole, formulář se k němu sám posune. */
+    private fun focusFirstError(errors: CarFormErrors) {
+        val field = when {
+            errors.name != null -> binding.etName
+            errors.brand != null -> binding.etBrand
+            errors.model != null -> binding.etModel
+            errors.year != null -> binding.etYear
+            errors.plate != null -> binding.etPlate
+            errors.fuel != null -> binding.actvFuel
+            errors.km != null -> binding.etKm
+            else -> null
+        }
+        field?.requestFocus()
+    }
+
+    /** Přečte texty ze všech polí. */
+    private fun readInput() = CarFormInput(
+        name = textOf(binding.etName),
+        brand = textOf(binding.etBrand),
+        model = textOf(binding.etModel),
+        year = textOf(binding.etYear),
+        plate = textOf(binding.etPlate),
+        km = textOf(binding.etKm)
+    )
+
+    // trim = odstraní mezery na začátku a na konci
+    private fun textOf(field: TextView): String = field.text.toString().trim()
+
+    private fun close() {
+        NavHostFragment.findNavController(this).popBackStack()
     }
 
     // View zaniká, uvolněním bindingu předejdeme úniku paměti

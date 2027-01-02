@@ -34,4 +34,8 @@ interface CarDao {
     /** Smaže auto, kaskádově i jeho položky, záznamy a poškození. */
     @Delete
     suspend fun delete(car: Car)
+
+    /** Kolik JINÝCH aut má tuto SPZ. excludeId = auto, které se nepočítá (při úpravě). */
+    @Query("SELECT COUNT(*) FROM car WHERE licensePlate = :plate AND id != :excludeId")
+    suspend fun countByPlate(plate: String, excludeId: Long): Int
 }

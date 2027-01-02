@@ -14,6 +14,9 @@ navigationUiKtx = "2.10.2"
 #Room databáze, KSP - generátor kodu, který Room potřebuje
 room = "2.8.5"
 ksp = "2.3.16"
+#ViewModel
+lifecycle = "2.11.1"
+fragment = "1.9.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -30,7 +33,12 @@ androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 # Room při překladu, generuje kód z anotací
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-
+# ViewModel a viewModelScope
+androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+# lifecycleScope a repeatOnLifecycle
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+# Fragmenty a zkratka "by viewModels"
+androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
