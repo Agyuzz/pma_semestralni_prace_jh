@@ -7,6 +7,7 @@ import com.example.pma_jh_sp_servisni_knizka.data.PhotoStorage
 import com.example.pma_jh_sp_servisni_knizka.data.db.AppDatabase
 import com.example.pma_jh_sp_servisni_knizka.data.repository.CarRepository
 import com.example.pma_jh_sp_servisni_knizka.data.repository.DamageRepository
+import com.example.pma_jh_sp_servisni_knizka.data.repository.ServiceRepository
 
 /**
  * Vytváří sdílené objekty na jednom místě, každý existuje jen jednou.
@@ -33,4 +34,6 @@ class AppContainer(context: Context) {
     )
 
     val damageRepository = DamageRepository(database.damageRecordDao(), photoStorage)
+
+    val serviceRepository = ServiceRepository(database)
 }

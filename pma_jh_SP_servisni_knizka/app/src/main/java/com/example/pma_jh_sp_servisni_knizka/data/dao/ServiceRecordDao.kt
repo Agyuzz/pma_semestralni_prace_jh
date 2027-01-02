@@ -32,6 +32,10 @@ interface ServiceRecordDao {
     @Query("SELECT * FROM service_record WHERE id = :id")
     fun getById(id: Long): Flow<ServiceRecord?>
 
+    /** Kolik záznamů má jedna položka, ukazuje se před smazáním. */
+    @Query("SELECT COUNT(*) FROM service_record WHERE serviceItemId = :itemId")
+    suspend fun countByItem(itemId: Long): Int
+
     /** Přidá záznam a vrátí jeho nové ID. */
     @Insert
     suspend fun insert(record: ServiceRecord): Long

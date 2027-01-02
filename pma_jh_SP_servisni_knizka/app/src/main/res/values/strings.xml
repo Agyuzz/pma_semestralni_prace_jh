@@ -100,4 +100,46 @@
     <string name="photo_change">Změnit</string>
     <string name="photo_remove">Odebrat</string>
     <string name="photo_error">Fotografii se nepodařilo načíst</string>
+
+    <!-- Servis: sledované položky -->
+    <string name="add_item">Přidat položku</string>
+    <string name="items_empty_title">Zatím nic nesledujete</string>
+    <string name="items_empty_text">Přidejte, co se má na autě pravidelně dělat, třeba výměnu oleje nebo STK.</string>
+    <string name="interval_every">Každých %1$s</string>
+    <string name="interval_months">%1$d měs.</string>
+    <string name="interval_none">Bez intervalu</string>
+
+    <!-- Formulář položky -->
+    <string name="item_form_title_new">Nová položka</string>
+    <string name="item_form_title_edit">Upravit položku</string>
+    <string name="item_name">Název *</string>
+    <string name="item_name_hint">Např. Výměna oleje, Brzdy, STK</string>
+    <string name="item_interval_section">Jak často opakovat</string>
+    <string name="item_interval_info">Můžete vyplnit obojí, jen jedno, nebo nic.</string>
+    <string name="item_interval_km">Počet km</string>
+    <string name="item_interval_months">Počet měsíců</string>
+    <string name="unit_months">měs.</string>
+    <string name="delete_item_title">Smazat položku %1$s?</string>
+    <string name="delete_item_message">Smaže se i její historie.\n\nServisní záznamy: %1$d\n\nTuto akci nejde vrátit.</string>
+    <string name="error_item_name">Zadejte název</string>
+    <string name="error_item_name_taken">Tuto položku už sledujete</string>
+    <string name="error_interval">Zadejte platný interval</string>
+
+    <!-- Formulář servisního záznamu -->
+    <string name="add_record">Zapsat servis</string>
+    <string name="record_form_title_new">Nový servis</string>
+    <string name="record_form_title_edit">Upravit servis</string>
+    <string name="record_item">Co se dělalo *</string>
+    <string name="record_date">Kdy *</string>
+    <string name="record_price">Cena</string>
+    <string name="record_note">Poznámka</string>
+    <string name="delete_record_title">Smazat servisní záznam?</string>
+    <string name="error_record_item">Vyberte položku</string>
+    <!-- Servis: historie -->
+    <string name="section_items">Sledované položky</string>
+    <string name="section_history">Historie</string>
+    <string name="history_empty_title">Zatím žádný servis</string>
+    <string name="history_empty_text">Až něco na autě uděláte, zapište to sem.</string>
+    <string name="history_repair">Oprava: %1$s</string>
+    <string name="history_date_km">%1$s · %2$s km</string>
 </resources>

@@ -6,6 +6,8 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/overviewFragment">
 
+    <!-- ==================== Záložky ==================== -->
+
     <!-- S1 Přehled -->
     <fragment
         android:id="@+id/overviewFragment"
@@ -18,25 +20,12 @@
         android:id="@+id/garageFragment"
         android:name="com.example.pma_jh_sp_servisni_knizka.ui.garage.GarageFragment"
         android:label="@string/nav_garage"
-        tools:layout="@layout/fragment_garage" />
+        tools:layout="@layout/fragment_garage">
 
-    <!-- action = pojmenovaná cesta na jinou obrazovku -->
-    <action
-        android:id="@+id/action_garage_to_carForm"
-        app:destination="@+id/carFormFragment" />
-
-    <!-- S3 Formulář auta (není v menu, proto se na něm lišta skryje) -->
-    <fragment
-        android:id="@+id/carFormFragment"
-        android:name="com.example.pma_jh_sp_servisni_knizka.ui.carform.CarFormFragment"
-        android:label="@string/car_form_title_new"
-        tools:layout="@layout/fragment_car_form">
-
-        <!-- Které auto upravit, 0 = nové auto -->
-        <argument
-            android:name="carId"
-            android:defaultValue="0L"
-            app:argType="long" />
+        <!-- action = pojmenovaná cesta na jinou obrazovku -->
+        <action
+            android:id="@+id/action_garage_to_carForm"
+            app:destination="@id/carFormFragment" />
     </fragment>
 
     <!-- S4 Poškození -->
@@ -49,6 +38,41 @@
         <action
             android:id="@+id/action_damage_to_damageForm"
             app:destination="@id/damageFormFragment" />
+    </fragment>
+
+    <!-- S6 Servis -->
+    <fragment
+        android:id="@+id/serviceFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.service.ServiceFragment"
+        android:label="@string/nav_service"
+        tools:layout="@layout/fragment_service">
+
+        <action
+            android:id="@+id/action_service_to_itemForm"
+            app:destination="@id/itemFormFragment" />
+        <action
+            android:id="@+id/action_service_to_recordForm"
+            app:destination="@id/recordFormFragment" />
+        <!-- Klepnutí na opravu v historii otevře poškození -->
+        <action
+            android:id="@+id/action_service_to_damageForm"
+            app:destination="@id/damageFormFragment" />
+    </fragment>
+
+    <!-- ========== Formuláře (spodní lišta se na nich skryje) ========== -->
+
+    <!-- S3 Formulář auta -->
+    <fragment
+        android:id="@+id/carFormFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.carform.CarFormFragment"
+        android:label="@string/car_form_title_new"
+        tools:layout="@layout/fragment_car_form">
+
+        <!-- Které auto upravit, 0 = nové auto -->
+        <argument
+            android:name="carId"
+            android:defaultValue="0L"
+            app:argType="long" />
     </fragment>
 
     <!-- S5 Formulář poškození -->
@@ -65,11 +89,37 @@
             app:argType="long" />
     </fragment>
 
-    <!-- S6 Servis -->
+    <!-- S7 Formulář položky -->
     <fragment
-        android:id="@+id/serviceFragment"
-        android:name="com.example.pma_jh_sp_servisni_knizka.ui.service.ServiceFragment"
-        android:label="@string/nav_service"
-        tools:layout="@layout/fragment_service" />
+        android:id="@+id/itemFormFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.itemform.ItemFormFragment"
+        android:label="@string/item_form_title_new"
+        tools:layout="@layout/fragment_item_form">
+
+        <!-- Kterou položku upravit, 0 = nová -->
+        <argument
+            android:name="itemId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <!-- S8 Formulář servisního záznamu -->
+    <fragment
+        android:id="@+id/recordFormFragment"
+        android:name="com.example.pma_jh_sp_servisni_knizka.ui.recordform.RecordFormFragment"
+        android:label="@string/record_form_title_new"
+        tools:layout="@layout/fragment_record_form">
+
+        <!-- Který záznam upravit, 0 = nový -->
+        <argument
+            android:name="recordId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <!-- Předvybraná položka u nového záznamu, 0 = žádná -->
+        <argument
+            android:name="presetItemId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
 
 </navigation>
